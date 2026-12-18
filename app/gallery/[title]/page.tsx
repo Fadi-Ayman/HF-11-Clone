@@ -1,7 +1,14 @@
-import { GalleryItem, galleryTitle } from "@/app/_types/Types";
+import { galleryTitle } from "@/app/_types/Types";
 import GalleryClient from "../_sections/GalleryClient";
 import { Metadata } from "next";
 import { GALLERY_DATA } from "@/data/db";
+import { notFound } from "next/navigation";
+
+export function generateStaticParams() {
+  return GALLERY_DATA.map((item) => ({
+    title: item.title,
+  }));
+}
 
 
 type Props = {
@@ -27,7 +34,7 @@ export default async function Gallery({
   );
 
   if (!matchedItem) {
-    throw new Error("Gallery item not found");
+    notFound();
   }
 
   return (
